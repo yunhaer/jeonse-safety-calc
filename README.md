@@ -2,8 +2,8 @@
 
 법정 전환율 상한 5.25%, 전세가율과 선순위 부채비율, HUG·HF·SGI 가입 가능 여부와 예상 보증료를 한 화면에서.
 
-- 라이브: https://yunhaer.github.io/jeonse-safety-calc/
-- 개인정보처리방침: https://yunhaer.github.io/jeonse-safety-calc/privacy.html
+- 라이브: https://yunhaer.com/jeonse-safety-calc/
+- 개인정보처리방침: https://yunhaer.com/jeonse-safety-calc/privacy.html
 
 ## 기능
 - 한국은행 기준금리 3.25% + 2%p · 연 10% 중 낮은 법정 전월세 전환율 상한
@@ -21,4 +21,4 @@
 ## 면책
 참고용 계산기이며 법률·감정평가 자문이 아닙니다. 보증 가입 여부와 보증료는 보증기관 심사로 정해집니다.
 
-문의: iamkimuk@gmail.com
+문의: contact@yunhaer.com
