@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>전월세 전환율 계산기 · 깡통전세 위험도·HUG 보증보험 가입 진단 (2026)</title>
 <meta name="description" content="2026년 12월 기준금리 3.25%로 법정 전월세 전환율 상한(5.25%)을 계산하고, 시세·공시가격 140%와 선순위 근저당을 넣으면 전세가율·부채비율·깡통전세 위험 등급을 진단합니다. HUG·HF·SGI 전세보증보험 가입 가능 여부와 예상 보증료까지 한 화면에서 확인하세요.">
-<meta name="keywords" content="전월세 전환율,전세 월세 전환,법정 전환율 5.25%,깡통전세,전세가율 계산,보증금 90% 룰,공시가격 126%,HUG 전세보증금반환보증,HF 전세지킴보증,SGI 전세금보장신용보험,보증료 계산,선순위 근저당,전세 반전세 비교">
+<meta name="keywords" content="전월세 전환율,전세 월세 전환,법정 전환율 5.25%,깡통전세,전세가율 계산,보증금 90% 룰,공시가격 126%,HUG 전세반환보증,HF 전세지킴보증,SGI 전세금보장신용보험,보증료 계산,선순위 근저당,전세 반전세 비교">
 <meta name="author" content="전세·월세 계산기">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
@@ -629,7 +629,21 @@
   .badge-no{ background:var(--danger-soft); color:var(--danger); border:1px solid color-mix(in srgb,var(--danger) 32%, var(--border)); }
   .badge-warn2{ background:var(--warn-soft); color:var(--warn); border:1px solid color-mix(in srgb,var(--warn) 32%, var(--border)); font-size:.72rem; font-weight:800; border-radius:999px; padding:2px 9px; }
   .seg-note{ font-size:.74rem; color:var(--muted); margin:-6px 0 12px; }
+  .badge-cond{ display:inline-block; margin-top:3px; font-size:.64rem; font-weight:800; border-radius:6px; padding:1px 6px; background:var(--warn-soft); color:var(--warn); border:1px solid color-mix(in srgb,var(--warn) 32%, var(--border)); white-space:normal; line-height:1.35; text-align:left; }
+  .ins-sub{ display:block; font-size:.66rem; color:var(--muted); font-weight:600; }
+  .why{ display:block; font-size:.68rem; color:var(--muted); line-height:1.35; white-space:normal; margin-top:2px; }
+  .ins-fee-sub{ display:block; font-size:.66rem; color:var(--muted); font-weight:600; }
+  .bw-helper{ margin-top:12px; }
+  .bw-helper .body p{ margin:0 0 8px; font-size:.76rem; color:var(--text-soft); line-height:1.55; }
+  .bw-helper .input-wrap input[readonly]{ color:var(--primary); font-weight:800; }
   @media (max-width:520px){ .legend{ font-size:.7rem; } }
+  /* 모바일 390px: 결과 표 내부 가로 스크롤 없이 한 화면에 들어오게 */
+  @media (max-width:430px){
+    table{ font-size:.72rem; }
+    th, td{ padding:6px 4px; white-space:normal; word-break:keep-all; }
+    th{ font-size:.65rem; line-height:1.3; }
+    caption{ font-size:.72rem; padding:7px 8px; }
+  }
 </style>
 
 <a class="skip" href="#calc">계산기로 바로 가기</a>
@@ -814,6 +828,42 @@
             </select>
           </label>
         </div>
+
+        <p class="seg-note" style="margin:12px 0 0;">반전세(보증부 월세)는 월세를 환산보증금으로 바꿔 <strong>전세보증금</strong> 칸에 넣어야 합니다. 아래 <strong>반전세 환산 보조</strong>를 펼쳐 계산하세요. 순수 전세라면 그대로 두세요.</p>
+
+        <details class="bw-helper" id="bw-helper">
+          <summary>반전세(보증부 월세) 환산 보조</summary>
+          <div class="body">
+            <p>환산보증금 = 보증금 + (월세 × 12) ÷ 전월세전환율. HUG는 이 값으로 보증금 상한(수도권 7억·그 외 5억)을 봅니다. 전환율은 2026년 신청분 6.5%, 2027년 1월 1일 이후 신규 신청분 6.7%입니다.</p>
+            <div class="fields fields--2">
+              <label class="field">
+                <span class="field-label">월세 계약의 보증금</span>
+                <span class="input-wrap"><input id="in-bw-deposit" data-num inputmode="numeric" value="150,000,000" autocomplete="off"><span class="unit">원</span></span>
+              </label>
+              <label class="field">
+                <span class="field-label">월세</span>
+                <span class="input-wrap"><input id="in-bw-monthly" data-num inputmode="numeric" value="500,000" autocomplete="off"><span class="unit">원</span></span>
+              </label>
+            </div>
+            <div class="fields fields--2" style="margin-top:10px;">
+              <label class="field">
+                <span class="field-label">전월세전환율 <span class="hint">HUG 보증금 요건용</span></span>
+                <select id="sel-bw-rate">
+                  <option value="6.5" selected>6.5% (2026년 신청분)</option>
+                  <option value="6.7">6.7% (2027.1.1 이후 신규 신청)</option>
+                </select>
+              </label>
+              <div class="field">
+                <span class="field-label">환산보증금</span>
+                <span class="input-wrap"><input id="out-bw-total" readonly tabindex="-1" value="—" autocomplete="off"><span class="unit">원</span></span>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--sm" id="btn-bw-apply">전세보증금 칸에 적용</button>
+            </div>
+            <p style="margin:8px 0 0;">HUG 공지는 환산보증금을 보증금 상한 확인에 쓴다고만 밝혔습니다. 90% 기준까지 환산보증금으로 보는지는 신청 기관에 확인하세요.</p>
+          </div>
+        </details>
       </div>
 
       <div class="card card--result">
@@ -957,7 +1007,7 @@
     <span class="formula">법정 상한 월세 = 전환 보증금 × min(10%, 기준금리 + 2%) ÷ 12</span>
 
     <h3>2. 깡통전세 위험 등급</h3>
-    <p>보증금만 보면 위험을 놓칩니다. 경매에서는 근저당 채권이 먼저 배당되므로 <strong>(보증금 + 선순위 채권) ÷ 주택가격</strong>으로 봐야 합니다. 이 계산기의 구간은 70% 이하 안전, 80% 이하 주의, 90% 이하 위험, 90% 초과 매우 위험입니다. 90%는 HUG·HF의 담보인정비율과 같은 숫자로, 이를 넘으면 전세보증보험 가입 자체가 막힙니다.</p>
+    <p>보증금만 보면 위험을 놓칩니다. 경매에서는 근저당 채권이 먼저 배당되므로 <strong>(보증금 + 선순위 채권) ÷ 주택가격</strong>으로 봐야 합니다. 이 계산기의 구간은 70% 이하 안전, 80% 이하 주의, 90% 이하 위험, 90% 초과 매우 위험입니다. 90%는 HUG·HF의 담보인정비율, SGI 신규 가입 LTV 한도와 같은 숫자로, 이를 넘으면 전세보증보험 가입 자체가 막힙니다.</p>
 
     <h3>3. 보증기관별 가입 기준</h3>
     <div class="table-wrap">
@@ -966,14 +1016,14 @@
         <thead><tr><th scope="col">구분</th><th scope="col">HUG</th><th scope="col">HF</th><th scope="col">SGI</th></tr></thead>
         <tbody>
           <tr><td>보증금 한도</td><td>수도권 7억·그 외 5억</td><td>수도권 7억·그 외 5억</td><td>아파트 무제한·그 외 10억</td></tr>
-          <tr><td>부채 기준</td><td>보증금+선순위 ≤ 주택가격 90%</td><td>보증금+선순위 ≤ 주택가격 90%</td><td>보증금+선순위 ≤ 주택가격</td></tr>
+          <tr><td>부채 기준</td><td>보증금+선순위 ≤ 주택가격 90%<br>선순위 ≤ 주택가격 60%</td><td>보증금+선순위 ≤ 주택가격 90%<br>선순위 ≤ 주택가액 60%</td><td>LTV(보증금+선순위) ≤ 주택가격 90%</td></tr>
           <tr><td>주택가격</td><td>시세 → 공시가격 140%</td><td>시세 → 공시가격 140%</td><td>시세 → 공시가격 130%</td></tr>
           <tr><td>연 보증료율</td><td>0.097~0.211%</td><td>0.04~0.18%</td><td>아파트 0.229%·기타 0.260%</td></tr>
-          <tr><td>가입 자격</td><td>제한 없음</td><td>HF 전세자금보증 이용자</td><td>제한 없음(심사)</td></tr>
+          <tr><td>가입 자격</td><td>제한 없음</td><td>HF 전세자금보증 이용자(또는 동시 신청)</td><td>제한 없음(심사)</td></tr>
         </tbody>
       </table>
     </div>
-    <p>HUG는 2026년 10월 30일 신청분부터 <strong>보증한도 안에서 전세보증금 전액만</strong> 보증합니다(일부 보증 폐지). 선순위 채권은 주택가액(주택가격 × 90%)의 60% 이내여야 하고, 단독·다중·다가구는 다른 세입자 보증금까지 합쳐 80% 이내여야 합니다. 신규 계약은 잔금일과 전입신고일 중 늦은 날부터 <strong>계약기간의 1/2이 지나기 전</strong>까지 신청해야 합니다.</p>
+    <p>HUG는 2026년 10월 30일 신청분부터 상품명을 <strong>전세반환보증</strong>으로 바꾸고, <strong>보증한도 안에서 전세보증금 전액만</strong> 보증합니다(일부 보증 폐지, 사전한도심사 도입). 같은 개편 공지에서 보증한도를 산정할 때 선순위채권 등의 합은 <strong>주택가격의 60% 이내</strong>여야 한다고 정했습니다(단독·다가구·다중주택은 다른 세입자 보증금까지 합쳐 주택가격의 80% 이내). HF 전세지킴보증은 선순위채권 총액이 <strong>주택가액(주택가격 × 90%)의 60% 이내</strong>여야 하고(단독·다가구는 총액 80%와 근저당 60%를 함께 충족), HF 전세자금보증을 이용 중이거나 동시 신청해 보증부 대출이 실행되는 임차인만 가입할 수 있습니다. 신규 계약은 잔금일과 전입신고일 중 늦은 날부터 <strong>계약기간의 1/2이 지나기 전</strong>까지 신청해야 합니다.</p>
     <span class="formula">보증료 = 보증금액 × 연 보증료율 × 계약일수 ÷ 365</span>
     <p>HUG 부채비율은 분모가 주택가격이 아니라 <strong>주택가액(주택가격 × 90%)</strong>입니다. 부채비율 = (선순위 채권 + 보증금) ÷ (주택가격 × 90%), 선순위 채권이 주택가액의 50%를 넘으면 산출 보증료에 10%가 할증됩니다.</p>
 
@@ -1004,7 +1054,7 @@
     </details>
 
     <h2 style="margin-top:22px;">한계와 면책</h2>
-    <p>이 계산기는 공개된 법령과 각 기관의 상품 안내를 바탕으로 한 <strong>추정</strong>입니다. 보증기관의 주택가격 산정(감정평가서 우선, 시세 하한가 적용), 임대인의 보증금지 이력, 위반건축물·권리침해 여부, 보증료 할인·할증은 반영하지 않았습니다. 실제 가입 가능 여부와 보증료는 HUG(1566-9009)·HF·SGI 심사로 정해지므로, 계약 전에 해당 기관과 안심전세 앱에서 확인하세요.</p>
+    <p>이 계산기는 공개된 법령과 각 기관의 상품 안내를 바탕으로 한 <strong>추정</strong>입니다. 보증기관의 주택가격 산정(감정평가서 우선, 시세 하한가 적용), 임대인의 보증금지 이력, 위반건축물·권리침해 여부, 보증료 할인·할증은 반영하지 않았습니다. HF 전세지킴보증의 HF 전세자금보증 이용 조건, 단독·다가구·다중주택의 선순위 합산 80% 기준도 표의 문구로만 안내합니다. 반전세(보증부 월세)의 월세를 보증금으로 환산할 때 쓰는 전월세전환율(2026년 신청분 6.5%, 2027년 1월 1일 이후 신규 신청분 6.7%)은 HUG가 보증금 상한 확인용으로 정한 값이며, 환산보증금을 90%·부채비율 기준에 그대로 적용할지는 신청 기관에 확인하세요. 실제 가입 가능 여부와 보증료는 HUG(1566-9009)·HF·SGI 심사로 정해지므로, 계약 전에 해당 기관과 안심전세 앱에서 확인하세요.</p>
   </section>
 </main>
 
@@ -1036,8 +1086,12 @@
   var CONV_ADD = 2;             /* 주임법 시행령 제9조: 연 2% */
   var CONV_CAP = 10;            /* 주임법 제7조의2 제1호: 연 1할 */
   var HUG_LTV = 0.9;
-  var HUG_SENIOR_CAP = 0.6;
-  var HUG_SUPER_CAP = 0.5;      /* 부채비율 할증 기준 */
+  var HUG_SENIOR_CAP = 0.6;     /* 2026.10.30 신청분부터: 선순위채권 등의 합 <= 주택가격의 60% */
+  var HUG_SUPER_CAP = 0.5;      /* 부채비율 할증 기준: 선순위 > 주택가액(주택가격×90%)의 50% */
+  var HF_SENIOR_CAP = 0.6;      /* HF: 선순위채권 총액 <= 주택가액(주택가격×90%)의 60% = 주택가격의 54% */
+  var SGI_LTV_MAX = 0.9;        /* SGI 신규 가입: LTV 90% 이하 */
+  var HUG_CONV_RATE_2026 = 6.5; /* HUG 보증부 월세 환산: 2026년 신청분 */
+  var HUG_CONV_RATE_2027 = 6.7; /* 2027.1.1 이후 신규 보증신청분 */
   var HUG_CAP_METRO = 700000000;
   var HUG_CAP_LOCAL = 500000000;
   var HF_HOUSE_MAX = 1200000000;
@@ -1078,6 +1132,9 @@
   function housePriceOf(market, base) {
     return base === "gongsi" ? market * 1.4 : market;
   }
+  function fmtPct1(v) {
+    return (Math.round((v || 0) * 10) / 10).toFixed(1) + "%";
+  }
   function hugFeeRate(deposit, isApt, debtRatio) {
     var row = HUG_FEE_TABLE[HUG_FEE_TABLE.length - 1];
     for (var i = 0; i < HUG_FEE_TABLE.length; i++) {
@@ -1096,21 +1153,25 @@
     var debtRatio = hp > 0 ? (sen + dep) / (hp * HUG_LTV) : 9;
     if (dep > cap) {
       out.hug = { ok: false, why: "보증금 한도(" + (cap / 100000000) + "억) 초과" };
-    } else if (sen > hp * HUG_LTV * HUG_SENIOR_CAP) {
-      out.hug = { ok: false, why: "선순위 채권이 주택가액의 60% 초과" };
+    } else if (sen * 10 > hp * 6) {
+      out.hug = { ok: false, why: "선순위 채권이 주택가격의 60% 초과" };
     } else if (dep > hugLimit) {
       out.hug = { ok: false, why: "보증한도 초과(전액 보증만 가능)" };
     } else {
       var r = hugFeeRate(dep, input.isApt, debtRatio);
-      var sur = sen > hp * HUG_LTV * HUG_SUPER_CAP ? 1.1 : 1;
+      var sur = sen * 20 > hp * 9 ? 1.1 : 1;
       out.hug = { ok: true, rate: r * sur, surcharge: sur > 1, fee: dep * r / 100 * sur * years };
     }
     var ltv = hp > 0 ? (sen + dep) / hp : 9;
-    if (hp > HF_HOUSE_MAX) {
+    if (hp <= 0) {
+      out.hf = { ok: false, why: "주택가격을 입력하세요" };
+    } else if (hp > HF_HOUSE_MAX) {
       out.hf = { ok: false, why: "주택가격 12억 초과" };
     } else if (dep > cap) {
       out.hf = { ok: false, why: "보증금 한도(" + (cap / 100000000) + "억) 초과" };
-    } else if (ltv > 0.9) {
+    } else if (sen * 100 > hp * 54) {
+      out.hf = { ok: false, why: "선순위 채권이 주택가액의 60% 초과" };
+    } else if ((sen + dep) * 10 > hp * 9) {
       out.hf = { ok: false, why: "주택가격의 90% 초과" };
     } else {
       var hr = ltv <= 0.7 ? 0.04 : (ltv <= 0.8 ? 0.11 : 0.18);
@@ -1119,8 +1180,10 @@
     var sgiLtv = input.sgiPrice > 0 ? (sen + dep) / input.sgiPrice : 9;
     if (!input.isApt && dep > SGI_CAP_ETC) {
       out.sgi = { ok: false, why: "아파트 외 보증금 10억 초과" };
-    } else if (sgiLtv > 1) {
-      out.sgi = { ok: false, why: "주택가격 초과" };
+    } else if (input.sgiPrice <= 0) {
+      out.sgi = { ok: false, why: "주택가격을 입력하세요" };
+    } else if ((sen + dep) * 10 > input.sgiPrice * 9) {
+      out.sgi = { ok: false, why: "LTV " + fmtPct1(sgiLtv * 100) + " · 90% 초과(신규 가입 불가)" };
     } else {
       var base = input.isApt ? SGI_APT_RATE : SGI_ETC_RATE;
       out.sgi = { ok: true, rate: base, fee: dep * base / 100 * years, ltv: sgiLtv };
@@ -1250,17 +1313,17 @@
       : '시세 <span class="hint">KB·실거래가</span>';
 
     var cls = grade.key === "safe" ? "ok" : (grade.key === "care" ? "warn" : "danger");
-    setStat("st-risk", cls, grade.label + " · " + pct(ratio * 100, 1), grade.desc);
+    setStat("st-risk", cls, grade.label + " · " + pct(ratio * 100, 2), grade.desc);
 
-    $("out-ratio").innerHTML = (Math.round(ratio * 1000) / 10).toString() + "<small>%</small>";
+    $("out-ratio").innerHTML = pct(ratio * 100, 2).replace("%", "") + "<small>%</small>";
     $("out-ratio-label").textContent = "선순위 포함 전세가율";
     $("out-ratio-desc").textContent = "(보증금 " + wonShort(deposit) + " + 선순위 " + wonShort(senior) + ") ÷ 주택가격 " + wonShort(hp);
     var meter = $("meter-risk");
     meter.style.width = Math.min(100, ratio * 100) + "%";
 
     $("out-house-price").textContent = won(hp) + (base === "gongsi" ? " (공시 ×1.4)" : "");
-    $("out-ratio-only").textContent = hp > 0 ? pct(deposit / hp * 100, 1) : "—";
-    $("out-debt").textContent = hp > 0 ? pct((deposit + senior) / (hp * 0.9) * 100, 1) + " (HUG 기준)" : "—";
+    $("out-ratio-only").textContent = hp > 0 ? pct(deposit / hp * 100, 2) : "—";
+    $("out-debt").textContent = hp > 0 ? pct((deposit + senior) / (hp * 0.9) * 100, 2) + " (HUG 기준)" : "—";
     $("out-hug-limit").textContent = won(Math.max(0, hp * HUG_LTV - senior));
 
     var pr = PRIORITY[$("sel-priority").value] || PRIORITY.other;
@@ -1290,27 +1353,40 @@
       if (v.ok) {
         cell = '<span class="badge-ok">가입 가능</span>';
       } else {
-        cell = '<span class="badge-no">불가</span> <span style="font-size:.7rem;color:var(--muted)">' + v.why + "</span>";
+        cell = '<span class="badge-no">불가</span>' + '<span class="why">' + v.why + "</span>";
       }
-      tr.innerHTML = "<td>" + row[0] + '<span style="display:block;font-size:.66rem;color:var(--muted)">' + row[2] + "</span></td>" +
+      if (row[0] === "HF") cell += '<span class="badge-cond">HF 전세자금보증 이용자만</span>';
+      tr.innerHTML = "<td>" + row[0] + '<span class="ins-sub">' + row[2] + "</span></td>" +
         "<td>" + cell + "</td>" +
         "<td>" + (v.ok ? pct(v.rate, 3) : "—") + "</td>" +
-        "<td>" + (v.ok ? won(v.fee) + '<span style="display:block;font-size:.66rem;color:var(--muted)">' + years + "년</span>" : "—") + "</td>";
+        "<td>" + (v.ok ? won(v.fee) + '<span class="ins-fee-sub">' + years + "년</span>" : "—") + "</td>";
       it.appendChild(tr);
     });
 
     var notes = [];
-    if (q.hug.ok && q.hug.surcharge) notes.push("HUG는 선순위 채권이 주택가액의 50%를 넘어 보증료 10%가 할증된 값입니다.");
-    if (q.hf.ok) notes.push("HF는 전세자금보증을 이용 중이거나 함께 신청하는 임차인만 가입할 수 있습니다.");
-    if (!q.hug.ok && q.sgi.ok) notes.push("HUG·HF가 막혀도 SGI는 주택가격 이내면 가입할 수 있습니다(요율은 더 높습니다).");
-    notes.push("SGI는 공시 요율 기준이며 LTV에 따라 최대 30% 할인·20% 할증이 붙을 수 있습니다.");
-    $("out-ins-note").innerHTML = notes.length ? "<strong>참고</strong> — " + notes.join(" ") : "<strong>참고</strong> — 보증료는 할인·할증 전 기준이며, 실제 금액은 기관 심사로 정해집니다.";
+    if (q.hug.ok && q.hug.surcharge) notes.push("HUG는 선순위 채권이 주택가액(주택가격×90%)의 50%를 넘어 보증료 10%가 할증된 값입니다.");
+    notes.push("HF는 HF 전세자금보증을 이용 중이거나 동시 신청해 보증부 대출이 실행되는 임차인만 가입할 수 있습니다(표의 조건 배지).");
+    notes.push("HUG·HF는 선순위채권이 한도(주택가격 60%·주택가액 60%)를 넘으면 보증금이 낮아도 불가입니다.");
+    if (!q.hug.ok && q.sgi.ok) notes.push("HUG·HF가 막혀도 SGI는 LTV 90% 이내면 가입할 수 있습니다(요율은 더 높습니다).");
+    notes.push("SGI는 신규 가입 LTV 90% 이하만 가능하며, 공시 기본요율에 LTV 구간별 할인(최대 30%)·할증(20% 이내)이 붙을 수 있습니다.");
+    $("out-ins-note").innerHTML = "<strong>참고</strong> — " + notes.join(" ");
 
     var riskNotes = [];
-    if (ratio > 0.9) riskNotes.push("보증금이 주택가격의 90%를 넘어 HUG·HF 가입이 어렵습니다.");
-    if (senior > hp * 0.6) riskNotes.push("선순위 채권이 주택가격의 60%를 넘습니다. 보증금이 낮아도 위험합니다.");
+    if (ratio > 0.9) riskNotes.push("보증금+선순위가 주택가격의 90%를 넘습니다. HUG·HF는 가입이 막히고 SGI도 LTV 90% 초과로 신규 가입이 어렵습니다.");
+    if (senior * 10 > hp * 6) riskNotes.push("선순위 채권이 주택가격의 60%를 넘어 HUG 가입이 막힙니다.");
+    else if (senior * 100 > hp * 54) riskNotes.push("선순위 채권이 주택가액(주택가격×90%)의 60%를 넘어 HF 가입이 막힙니다.");
     if (base === "gongsi" && !isApt) riskNotes.push("빌라는 공시가격의 126%가 사실상 보증금 상한입니다(공시 " + wonShort(market * 1.26) + "원).");
     $("out-risk-note").innerHTML = "<strong>체크</strong> — " + (riskNotes.length ? riskNotes.join(" ") : "전입신고·확정일자, 등기부 갑구 권리침해, 위반건축물 여부를 계약 전에 확인하세요.");
+  }
+
+  function renderBw() {
+    var d = num($("in-bw-deposit"));
+    var m = num($("in-bw-monthly"));
+    var r = parseFloat($("sel-bw-rate").value) || HUG_CONV_RATE_2026;
+    var total = d + (r > 0 ? m * 12 / (r / 100) : 0);
+    total = Math.round(total);
+    if ($("out-bw-total")) $("out-bw-total").value = comma(total);
+    return total;
   }
 
   function renderCompare() {
@@ -1439,15 +1515,20 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     ["in-conv-deposit", "in-conv-monthly", "in-conv-part", "in-market", "in-deposit", "in-senior",
-     "in-c-deposit", "in-h-deposit", "in-h-monthly"].forEach(function (id) {
+     "in-c-deposit", "in-h-deposit", "in-h-monthly", "in-bw-deposit", "in-bw-monthly"].forEach(function (id) {
       var el = $(id);
-      if (el) { bindMoney(el); el.addEventListener("input", function () { renderAll(); }); }
+      if (el) { bindMoney(el); el.addEventListener("input", function () { if (id.indexOf("in-bw-") === 0) renderBw(); else renderAll(); }); }
     });
     ["in-base-rate", "in-opp-rate", "in-conv-compare"].forEach(function (id) {
       if ($(id)) $(id).addEventListener("input", function () { renderAll(); });
     });
     ["sel-house-type", "sel-region", "sel-price-base", "sel-term", "sel-priority"].forEach(function (id) {
       if ($(id)) $(id).addEventListener("change", function () { renderRisk(); });
+    });
+    if ($("sel-bw-rate")) $("sel-bw-rate").addEventListener("change", function () { renderBw(); });
+    if ($("btn-bw-apply")) $("btn-bw-apply").addEventListener("click", function () {
+      var total = renderBw();
+      if ($("in-deposit")) { $("in-deposit").value = comma(total); renderRisk(); }
     });
     if ($("sel-years")) $("sel-years").addEventListener("change", function () { renderCompare(); });
     Array.prototype.forEach.call($("seg-conv-scope").children, function (b) {
@@ -1465,6 +1546,7 @@
     });
     initTabs();
     renderAll();
+    renderBw();
   });
 
   function renderAll() {
